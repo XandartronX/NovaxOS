@@ -1,45 +1,52 @@
----
-# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-# image will be published to ghcr.io/<user>/<name>
-name: template
-# description will be included in the image's metadata
-description: This is my personal OS image.
 
-# the base image to build on top of (FROM) and the version tag to use
+name: novax-os
+description: NovaxOS by Xandartron - Gaming-ready atomic Linux featuring GNOME, KDE Plasma, Hyprland, Bloava DE, and Nova AI.
 base-image: ghcr.io/ublue-os/silverblue-main
-image-version: latest # You can pin to a specific version of Fedora as well
+image-version: latest
 
-# module configuration, executed in order
-# you can include multiple instances of the same module
 modules:
+  # 1. Install KDE Plasma, Hyprland (base for Bloava DE), gaming performance tools, and CPU/system monitors
+  - type: dnf
+    install:
+      packages:
+        - plasma-desktop
+        - kde-settings-plasma
+        - konsole
+        - dolphin
+        - hyprland
+        - waybar
+        - wofi
+        - kitty
+        - mako
+        - swaybg
+        - grim
+        - slurp
+        - wl-clipboard
+        - polkit-kde
+        - xdg-desktop-portal-hyprland
+        - gamemode
+        - mangohud
+        - btop
+        - lm_sensors
+        - zenity
+        - python3
+        - f41-backgrounds-gnome
+        - f41-backgrounds-kde
+
+  # 2. Copy your custom Bloava DE configs, Waybar CPU stats, First-Boot App Picker, and Nova AI into the OS
   - type: files
     files:
       - source: system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+        destination: /
 
-  - type: dnf
-    repos:
-      copr:
-        - atim/starship
-    install:
-      packages:
-        - micro
-        - starship
-    remove:
-      packages:
-        # example: removing firefox (in favor of the flatpak)
-        # "firefox" is the main package, "firefox-langpacks" is a dependency
-        - firefox
-        - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
-
+  # 3. Core Lite Bundle (always pre-installed: Chromium, Steam, Discord)
   - type: default-flatpaks
-    configurations:
-      - notify: true # Send notification after install/uninstall is finished (true/false)
-        scope: system
-        # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
-          - org.mozilla.firefox
-          - org.gnome.Loupe
-      - scope: user # Also add Flathub user repo, but no user packages
+    notify: true
+    system:
+      install:
+        - org.chromium.Chromium
+        - com.valvesoftware.Steam
+        - com.discordapp.Discord
 
-  - type: signing # this sets up the proper policy & signing files for signed images to work fully
+  # 4. Generate signing keys (required by BlueBuild)
+  - type: signing
