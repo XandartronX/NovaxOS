@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Bloava DE (Gaming)
+Comment=Custom Hyprland gaming desktop with live hardware stats for NovaxOS by Xandartron
+Exec=Hyprland --config /etc/bloava/hyprland.conf
+Type=Application
+DesktopNames=Hyprland
