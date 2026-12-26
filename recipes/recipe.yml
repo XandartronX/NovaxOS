@@ -1,4 +1,3 @@
-
 name: novax-os
 description: NovaxOS by Xandartron - Gaming-ready atomic Linux featuring GNOME, KDE Plasma, Hyprland, Bloava DE, and Nova AI.
 base-image: ghcr.io/ublue-os/silverblue-main
@@ -30,10 +29,10 @@ modules:
         - lm_sensors
         - zenity
         - python3
-        - f41-backgrounds-gnome
-        - f41-backgrounds-kde
+        - f45-backgrounds-gnome
+        - f45-backgrounds-kde
 
-  # 2. Copy your custom Bloava DE configs, Waybar CPU stats, First-Boot App Picker, and Nova AI into the OS
+  # 2. Copy your custom Bloava DE configs, Waybar CPU stats, and First-Boot App Picker into the OS
   - type: files
     files:
       - source: system
@@ -48,5 +47,12 @@ modules:
         - com.valvesoftware.Steam
         - com.discordapp.Discord
 
-  # 4. Generate signing keys (required by BlueBuild)
+  # 4. Make the First-Boot App Picker executable
+  - type: script
+    snippets:
+      - "chmod +x /usr/local/bin/novax-welcome"
+
+  # 5. Generate signing keys (required by BlueBuild)
   - type: signing
+
+
