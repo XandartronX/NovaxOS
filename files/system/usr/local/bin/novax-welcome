@@ -1,0 +1,18 @@
+#!/bin/bash
+FLAG="$HOME/.config/novax-welcome-done"
+[ -f "$FLAG" ] && exit 0
+
+CHOICE=$(zenity --list --radiolist \
+  --title="Welcome to NovaxOS by Xandartron" \
+  --text="Choose your NovaxOS app bundle:" \
+  --width=520 --height=260 \
+  --column="Pick" --column="Edition" --column="Included Apps" \
+  TRUE "Lite" "Chromium, Steam, Discord (Already Installed)" \
+  FALSE "Apps+" "Everything in Lite + OBS Studio, VLC, Lutris, Heroic Games Launcher, GIMP")
+
+mkdir -p "$HOME/.config"
+touch "$FLAG"
+
+if [ "$CHOICE" = "Apps+" ]; then
+  kitty -e bash -c "echo 'Installing NovaxOS Apps+ Bundle...'; flatpak install -y flathub com.obsproject.Studio org.videolan.VLC net.lutris.Lutris com.heroicgameslauncher.hgl org.gimp.GIMP; echo 'Done! Press Enter to close.'; read"
+fi
